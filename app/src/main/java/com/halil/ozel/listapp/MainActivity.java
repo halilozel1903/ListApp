@@ -1,55 +1,38 @@
 package com.halil.ozel.listapp;
 
-import android.support.v7.app.AppCompatActivity;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 
-public class MainActivity extends AppCompatActivity implements AdapterView.OnItemClickListener {
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
+import androidx.appcompat.app.AppCompatActivity;
 
-    ListView liste; // liste tanımı
-
-    String[] aylar = {"January", // array tanımı - veri kaynağımız
-            "February",
-            "March",
-            "April",
-            "May",
-            "June",
-            "July",
-            "August",
-            "September",
-            "October",
-            "November",
-            "December",
-    };
-
-    // adapter nesnesi dizi veya veritabanı gibi bir kaynaktan verileri alır ve düzene yerleştirir.
+public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Light icons on the dark app bar, dark icons on the light content at the bottom.
+        EdgeToEdge.enable(this,
+                SystemBarStyle.dark(Color.TRANSPARENT),
+                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        liste= findViewById(R.id.listView); // list view'e erişim sağlandı.
+        // The data source.
+        String[] months = getResources().getStringArray(R.array.months);
 
-        // arrayAdapter nesnesi veri kaynağı ile bir düzen arasında ilişkilendirme yapar.
-        ArrayAdapter<String> adapter=
-                new ArrayAdapter<String>(this,android.R.layout.simple_list_item_1,aylar);
+        // The adapter creates one row for each item of the data source.
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, months);
 
-        // listView üzerinden bu adapter nesnesini çağırmak için kullanılır.
-        liste.setAdapter(adapter);
-        liste.setOnItemClickListener(this);
+        ListView listView = findViewById(R.id.listView);
+        listView.setAdapter(adapter);
 
-    }
-
-    @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-
-        // listedeki herhangi bir satıra tıklanıldığında o satırın başlık bilgisini veriyor.
-        Toast.makeText(this, aylar[position],Toast.LENGTH_LONG ).show();
-
+        // Show the name of the tapped month.
+        listView.setOnItemClickListener((parent, view, position, id) ->
+                Toast.makeText(this, months[position], Toast.LENGTH_SHORT).show());
     }
 }
