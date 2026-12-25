@@ -3,5 +3,5 @@ source "$(dirname "$0")/lib.sh"
 
 launch
 shot list "January"
-tap "March"
-shot tapped "March"
+TAP_WAIT=0 tap "March" # the toast is only there for two seconds
+adb exec-out screencap -p > screenshots/tapped.png
