@@ -4,7 +4,9 @@
 
 The smallest useful Android list, in Java: the twelve months in a `ListView`, fed by an `ArrayAdapter`. Tapping a row shows its name in a toast.
 
-<!-- shots -->
+| The list | A tap shows a toast |
+| :---: | :---: |
+| <img src="docs/screenshots/list.png" width="220" alt="The list"> | <img src="docs/screenshots/tapped.png" width="220" alt="A tap shows a toast"> |
 
 ## How it works
 
